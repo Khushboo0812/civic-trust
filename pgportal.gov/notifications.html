@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Latest News</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 50px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 0.6s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid rgba(78, 205, 196, 0.5);
+            color: #4ecdc4;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-btn.active {
+            background: rgba(78, 205, 196, 0.4);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.2);
+        }
+
+        .container {
+            padding: 60px 50px 120px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            animation: slideDown 0.6s ease-out;
+            animation-delay: 0.1s;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #4ecdc4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .news-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .news-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            animation: newsSlideIn 0.6s ease-out backwards;
+        }
+
+        @keyframes newsSlideIn {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .news-card:nth-child(1) { animation-delay: 0.1s; }
+        .news-card:nth-child(2) { animation-delay: 0.2s; }
+        .news-card:nth-child(3) { animation-delay: 0.3s; }
+        .news-card:nth-child(4) { animation-delay: 0.4s; }
+        .news-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .news-card.hidden {
+            display: none;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .news-content {
+            padding: 30px;
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .news-category {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .category-pollution {
+            background: rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.5);
+        }
+
+        .category-corruption {
+            background: rgba(255, 193, 7, 0.3);
+            color: #FFC107;
+            border: 1px solid rgba(255, 193, 7, 0.5);
+        }
+
+        .category-environment {
+            background: rgba(76, 175, 80, 0.3);
+            color: #66BB6A;
+            border: 1px solid rgba(102, 187, 106, 0.5);
+        }
+
+        .news-priority {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .priority-badge {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .priority-high {
+            background: #ff6b6b;
+        }
+
+        .priority-medium {
+            background: #FFC107;
+        }
+
+        .priority-low {
+            background: #66BB6A;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .news-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .news-description {
+            font-size: 15px;
+            line-height: 1.7;
+            opacity: 0.85;
+            margin-bottom: 20px;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            font-size: 13px;
+            opacity: 0.8;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .news-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .news-source {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(78, 205, 196, 0.15);
+            border-radius: 12px;
+        }
+
+        .news-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(78, 205, 196, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .action-btn:hover {
+            background: rgba(78, 205, 196, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            opacity: 0.7;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .bottom-options {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px 20px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .option-btn {
+            padding: 13px 28px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .notification-dot {
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+            margin-right: 5px;
+        }
+
+        @keyframes blink {
+            0%, 49%, 100% { opacity: 1; }
+            50%, 99% { opacity: 0.3; }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px 120px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .filter-section {
+                justify-content: flex-start;
+                overflow-x: auto;
+            }
+
+            .news-image {
+                height: 150px;
+            }
+
+            .news-title {
+                font-size: 18px;
+            }
+
+            .bottom-options {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .option-btn {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle" style="width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-circle" style="width: 80px; height: 80px; top: 50%; right: 15%; animation-delay: 2s;"></div>
+        <div class="floating-circle" style="width: 120px; height: 120px; bottom: 20%; left: 20%; animation-delay: 4s;"></div>
+    </div>
+
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="page-title">🔔 Latest News & Alerts</div>
+        </div>
+        <div class="header-right">
+            <button class="filter-btn" onclick="refreshNews()">🔄 Refresh</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Filter Section -->
+        <div class="section-title">📌 Filter by Category</div>
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="filterNews('all')">All News</button>
+            <button class="filter-btn" onclick="filterNews('pollution')">🌍 Pollution</button>
+            <button class="filter-btn" onclick="filterNews('corruption')">⚖️ Corruption</button>
+            <button class="filter-btn" onclick="filterNews('environment')">🌱 Environment</button>
+        </div>
+
+        <!-- News Feed -->
+        <div class="section-title" id="newsCountTitle">📰 Latest Updates</div>
+        <div class="news-feed" id="newsFeed">
+            <!-- News will be loaded here -->
+        </div>
+    </div>
+
+    <div class="bottom-options">
+        <button class="option-btn" onclick="goBack()">← Back to Admin</button>
+    </div>
+
+    <script>
+        const newsData = [
+            {
+                id: 1,
+                category: 'pollution',
+                title: 'Air Quality Crisis: Delhi Pollution Levels Reach Dangerous Levels',
+                description: 'New environmental reports show air quality index has reached critical levels with PM2.5 concentrations exceeding WHO guidelines by 5 times. Citizens are advised to use masks and limit outdoor activities.',
+                priority: 'high',
+                date: new Date(2024, 3, 27, 14, 30).toLocaleString(),
+                source: 'Environmental Ministry',
+                icon: '🌫️',
+                read: false
+            },
+            {
+                id: 2,
+                category: 'environment',
+                title: 'Major Initiative Launched to Combat Deforestation',
+                description: 'The government has announced a comprehensive afforestation program targeting to plant 1 billion trees by 2030. This initiative aims to increase forest cover and combat climate change.',
+                priority: 'medium',
+                date: new Date(2024, 3, 26, 10, 15).toLocaleString(),
+                source: 'Environment Protection Agency',
+                icon: '🌳',
+                read: false
+            },
+            {
+                id: 3,
+                category: 'corruption',
+                title: 'Anti-Corruption Task Force Recovers $50 Million in Illegal Funds',
+                description: 'A joint investigation by multiple agencies has uncovered a large-scale corruption network. Officials involved have been charged, and funds have been recovered for government use.',
+                priority: 'high',
+                date: new Date(2024, 3, 25, 16, 45).toLocaleString(),
+                source: 'Vigilance Commission',
+                icon: '⚖️',
+                read: false
+            },
+            {
+                id: 4,
+                category: 'pollution',
+                title: 'Water Pollution in River Systems Reaches Record High',
+                description: 'Studies reveal concerning levels of industrial waste in major river systems. Authorities are implementing stricter regulations on industrial discharge. Public health warnings have been issued.',
+                priority: 'high',
+                date: new Date(2024, 3, 25, 9, 20).toLocaleString(),
+                source: 'Ministry of Water Resources',
+                icon: '💧',
+                read: false
+            },
+            {
+                id: 5,
+                category: 'environment',
+                title: 'Renewable Energy Project Achieves 50% Capacity',
+                description: 'The National Solar Mission has successfully reached 50% of its target capacity. This marks a significant milestone in India\'s transition towards clean and sustainable energy sources.',
+                priority: 'medium',
+                date: new Date(2024, 3, 24, 11, 30).toLocaleString(),
+                source: 'Ministry of Power',
+                icon: '⚡',
+                read: false
+            },
+            {
+                id: 6,
+                category: 'corruption',
+                title: 'New Blockchain System Implemented for Transparent Governance',
+                description: 'Government launches blockchain-based tracking system for public fund allocation. The system aims to reduce corruption and increase transparency in government spending.',
+                priority: 'medium',
+                date: new Date(2024, 3, 23, 13, 15).toLocaleString(),
+                source: 'Digital India Initiative',
+                icon: '🔐',
+                read: false
+            },
+            {
+                id: 7,
+                category: 'pollution',
+                title: 'Plastic Ban Successfully Reduces Ocean Waste by 40%',
+                description: 'Six months after implementing a comprehensive plastic ban, coastal regions report a 40% reduction in ocean plastic pollution. Marine life recovery shows promising signs.',
+                priority: 'low',
+                date: new Date(2024, 3, 22, 15, 0).toLocaleString(),
+                source: 'Environmental Ministry',
+                icon: '🌊',
+                read: false
+            },
+            {
+                id: 8,
+                category: 'environment',
+                title: 'Climate Action Plan: Cities Commit to Carbon Neutrality by 2040',
+                description: 'Major cities across the country commit to achieving carbon neutrality. Green spaces expansion and clean transportation initiatives are underway.',
+                priority: 'medium',
+                date: new Date(2024, 3, 21, 12, 45).toLocaleString(),
+                source: 'Ministry of Environment',
+                icon: '🌍',
+                read: false
+            }
+        ];
+
+        let currentFilter = 'all';
+        let news = [...newsData];
+
+        function filterNews(category) {
+            currentFilter = category;
+
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filter and display
+            displayNews();
+        }
+
+        function displayNews() {
+            const feed = document.getElementById('newsFeed');
+            const countTitle = document.getElementById('newsCountTitle');
+
+            let filteredNews = currentFilter === 'all'
+                ? news
+                : news.filter(item => item.category === currentFilter);
+
+            countTitle.textContent = `📰 Latest Updates (${filteredNews.length})`;
+
+            if (filteredNews.length === 0) {
+                feed.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <p>No news available in this category.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            feed.innerHTML = filteredNews.map((item, index) => `
+                <div class="news-card" style="animation-delay: ${index * 0.1}s;">
+                    <div class="news-image">${item.icon}</div>
+                    <div class="news-content">
+                        <div class="news-header">
+                            <span class="news-category category-${item.category}">
+                                ${item.category.charAt(0).toUpperCase() + item.category.slice(1)}
+                            </span>
+                            <div class="news-priority">
+                                <div class="priority-badge priority-${item.priority}"></div>
+                                <span>${item.priority.toUpperCase()}</span>
+                            </div>
+                        </div>
+
+                        <h3 class="news-title">${escapeHtml(item.title)}</h3>
+                        <p class="news-description">${escapeHtml(item.description)}</p>
+
+                        <div class="news-meta">
+                            <div class="news-date">📅 ${item.date}</div>
+                            <div class="news-source">📰 ${item.source}</div>
+                        </div>
+
+                        <div class="news-actions">
+                            <button class="action-btn" onclick="markAsRead(${item.id})">✓ Mark Read</button>
+                            <button class="action-btn" onclick="shareNews('${item.title}')">📤 Share</button>
+                            <button class="action-btn" onclick="saveNews(${item.id})">💾 Save</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function markAsRead(id) {
+            const newsItem = news.find(n => n.id === id);
+            if (newsItem) {
+                newsItem.read = true;
+                alert('✓ Marked as read!');
+            }
+        }
+
+        function shareNews(title) {
+            alert(`📤 Sharing: "${title}"\n\nThis would open your share dialog in a real application.`);
+        }
+
+        function saveNews(id) {
+            const newsItem = news.find(n => n.id === id);
+            if (newsItem) {
+                alert(`💾 "${newsItem.title}" saved to your reading list!`);
+            }
+        }
+
+        function refreshNews() {
+            alert('🔄 Refreshing news feed...');
+            displayNews();
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function goBack() {
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "admin.html";
+            }, 500);
+        }
+
+        // Display news on page load
+        displayNews();
+
+        // Auto-refresh every 5 minutes
+        // setInterval(() => {
+        //     refreshNews();
+        // }, 300000);
+    </script>
+</body>
+</html>

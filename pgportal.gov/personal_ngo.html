@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Foundation - Empowering Communities</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            margin-left: 30px;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+        .hero {
+            background: url('https://via.placeholder.com/1920x600/667eea/ffffff?text=Empowering+Communities') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding-top: 80px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            background: #ffd700;
+            color: #333;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #ffed4e;
+        }
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about, .features, .work, .partners, .impact {
+            margin-bottom: 60px;
+        }
+        h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-align: center;
+        }
+        .about p {
+            font-size: 18px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .features .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .work .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .work-item {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .work-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .partners .partner-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .partner-logos img {
+            width: 150px;
+            height: auto;
+            filter: grayscale(100%);
+            transition: filter 0.3s;
+        }
+        .partner-logos img:hover {
+            filter: grayscale(0%);
+        }
+        .impact {
+            background: #667eea;
+            color: #fff;
+            text-align: center;
+        }
+        .impact .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .stat {
+            margin: 20px;
+        }
+        .stat h3 {
+            font-size: 48px;
+            margin: 0;
+        }
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+        footer p {
+            margin: 0;
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Hope Foundation</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#work">Work Done</a></li>
+                <li><a href="#partners">Partners</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Empowering Communities, Building Futures</h1>
+            <p>Dedicated to education, healthcare, and environmental sustainability.</p>
+            <a href="#about" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Hope Foundation</h2>
+        <p>Founded in 2010, Hope Foundation is a non-profit organization committed to uplifting underserved communities worldwide. Our mission is to provide sustainable solutions in education, healthcare, and environmental protection, fostering long-term positive change. With a team of passionate volunteers and experts, we have impacted over 500,000 lives across 20 countries.</p>
+    </section>
+
+    <section id="features" class="features">
+        <h2>Our Key Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Education Initiatives</h3>
+                <p>We build schools, provide scholarships, and develop educational programs to ensure every child has access to quality learning.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Healthcare Access</h3>
+                <p>Partnering with medical professionals, we deliver free clinics, vaccinations, and health awareness campaigns in remote areas.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Environmental Sustainability</h3>
+                <p>Our reforestation projects, clean energy initiatives, and waste management programs combat climate change at the grassroots level.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Community Empowerment</h3>
+                <p>We offer vocational training, microfinance, and leadership programs to empower individuals and strengthen local economies.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="work">
+        <h2>Work Done</h2>
+        <div class="work-grid">
+            <div class="work-item">
+                <h3>Rural School Construction</h3>
+                <p>In 2022, we built 50 schools in rural India, educating over 10,000 children. This project included teacher training and digital classrooms.</p>
+            </div>
+            <div class="work-item">
+                <h3>Clean Water Initiative</h3>
+                <p>Installed 200 water purification systems in drought-prone regions of Africa, providing safe drinking water to 50,000 people.</p>
+            </div>
+            <div class="work-item">
+                <h3>Reforestation Drive</h3>
+                <p>Planted 1 million trees across Southeast Asia, restoring ecosystems and creating jobs in sustainable forestry.</p>
+            </div>
+            <div class="work-item">
+                <h3>Healthcare Outreach</h3>
+                <p>Conducted 500 free medical camps in underserved areas, treating 100,000 patients and distributing essential medicines.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="partners" class="partners">
+        <h2>Connected Organizations</h2>
+        <div class="partner-logos">
+            <img src="https://via.placeholder.com/150x100/cccccc/000000?text=UNICEF" alt="UNICEF">
+            <img src="https://via.placeholder.com/150x100/cccccc/000000?text=WHO" alt="WHO">
+            <img src="https://via.placeholder.com/150x100/cccccc/000000?text=Greenpeace" alt="Greenpeace">
+            <img src="https://via.placeholder.com/150x100/cccccc/000000?text=Red+Cross" alt="Red Cross">
+            <img src="https://via.placeholder.com/150x100/cccccc/000000?text=Local+Govt" alt="Local Government">
+        </div>
+    </section>
+
+    <section class="impact">
+        <h2>Our Impact</h2>
+        <div class="stats">
+            <div class="stat">
+                <h3>500K+</h3>
+                <p>Lives Impacted</p>
+            </div>
+            <div class="stat">
+                <h3>20+</h3>
+                <p>Countries Served</p>
+            </div>
+            <div class="stat">
+                <h3>100+</h3>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat">
+                <h3>$5M+</h3>
+                <p>Funds Raised</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>&copy; 2023 Hope Foundation. All rights reserved. | Contact: info@hopefoundation.org | Phone: +1 (123) 456-7890</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Library - Video Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .location-select {
+            padding: 10px 16px;
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid rgba(78, 205, 196, 0.4);
+            color: #4ecdc4;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .location-select:hover,
+        .location-select:focus {
+            background: rgba(78, 205, 196, 0.4);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+            outline: none;
+        }
+
+        .location-select option {
+            background: #667eea;
+            color: #ffffff;
+            padding: 10px;
+        }
+
+        .sort-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .sort-btn {
+            padding: 8px 16px;
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid rgba(78, 205, 196, 0.4);
+            color: #4ecdc4;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sort-btn.active {
+            background: rgba(78, 205, 196, 0.4);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .sort-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .container {
+            padding: 40px 20px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .videos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            animation: cardSlideUp 0.6s ease-out backwards;
+            cursor: pointer;
+            overflow: visible;
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .video-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .video-thumbnail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .video-thumbnail video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-overlay {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: rgba(78, 205, 196, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            transition: all 0.3s ease;
+            z-index: 2;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        .video-card:hover .play-overlay {
+            background: rgba(78, 205, 196, 1);
+            transform: scale(1.15);
+            box-shadow: 0 8px 30px rgba(78, 205, 196, 0.6);
+        }
+
+        .video-title {
+            padding: 18px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffd700;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-align: center;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-location {
+            padding: 8px 16px;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.8;
+            background: rgba(78, 205, 196, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #4ecdc4;
+            font-weight: 600;
+        }
+
+        .video-stats {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #4ecdc4;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            border: 1px solid rgba(78, 205, 196, 0.4);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn.liked {
+            background: rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
+            border-color: rgba(255, 107, 107, 0.4);
+        }
+
+        .action-btn.disliked {
+            background: rgba(255, 193, 7, 0.3);
+            color: #FFC107;
+            border-color: rgba(255, 193, 7, 0.4);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.2);
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .like-counter {
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top: 4px solid #4ecdc4;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) translateX(20px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-50px) translateX(-20px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-30px) translateX(20px) rotate(270deg);
+            }
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            opacity: 0.7;
+        }
+
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .modal-video {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-video.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content-video {
+            position: relative;
+            width: 90%;
+            max-width: 900px;
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-video video {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .container {
+                padding: 30px 15px 100px;
+            }
+
+            .videos-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+
+            .video-thumbnail {
+                height: 150px;
+            }
+
+            .bottom-nav {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+
+            .sort-controls {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .modal-content-video {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle" style="width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-circle" style="width: 80px; height: 80px; top: 50%; right: 15%; animation-delay: 2s;"></div>
+        <div class="floating-circle" style="width: 120px; height: 120px; bottom: 20%; left: 20%; animation-delay: 4s;"></div>
+    </div>
+
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="page-title">🎬 Media Library</div>
+        </div>
+        <div class="header-right">
+            <select class="location-select" id="locationFilter" onchange="filterByLocation()">
+                <option value="">📍 All Locations</option>
+                <option value="Delhi">🏙️ Delhi</option>
+                <option value="Mumbai">🌊 Mumbai</option>
+                <option value="Bangalore">💼 Bangalore</option>
+                <option value="Chennai">🌴 Chennai</option>
+                <option value="Kolkata">🏛️ Kolkata</option>
+                <option value="Hyderabad">⭐ Hyderabad</option>
+                <option value="Pune">🎭 Pune</option>
+                <option value="Ahmedabad">🕌 Ahmedabad</option>
+                <option value="National">🇮🇳 National</option>
+            </select>
+            <div class="sort-controls">
+                <button class="sort-btn active" onclick="sortVideos('newest')">Newest</button>
+                <button class="sort-btn" onclick="sortVideos('liked')">👍 Most Liked</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="videos-container" id="videosContainer">
+            <!-- Videos will be loaded here -->
+        </div>
+        <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <div class="modal-video" id="videoModal">
+        <div class="modal-content-video">
+            <span class="close-modal" onclick="closeVideoModal()">&times;</span>
+            <video id="modalVideo" controls style="width: 100%; border-radius: 20px;">
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="nav-btn" onclick="goBack()">← Back to Admin</button>
+    </div>
+
+    <script>
+        const videosPath = 'videos/';
+        const videoFiles = [
+            'WhatsApp Video 2026-04-28 at 4.21.50 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.32.46 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.45.58 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.48.58 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.13.07 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.21.32 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.22.10 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.04.37 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.04.38 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 3.53.52 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 3.54.34 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 3.55.09 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.34.02 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.02.43 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.02.36 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 3.59.23 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 3.59.21 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 3.59.19 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.16.51 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.17.20 PM.mp4',
+            'WhatsApp Video 2026-04-28 at 4.17.21 PM.mp4'
+        ];
+
+        let videosData = [];
+        let displayedVideos = [];
+        let currentSort = 'newest';
+        let currentLocation = '';
+        let videosLoaded = 0;
+        const videosPerLoad = 6;
+
+        const locations = ['Delhi', 'Mumbai', 'Bangalore', 'Chennai', 'Kolkata', 'Hyderabad', 'Pune', 'Ahmedabad', 'National'];
+
+        function initializeVideos() {
+            videosData = videoFiles.map((file, index) => ({
+                id: index + 1,
+                title: file.replace('.mp4', '').replace(/WhatsApp Video /g, ''),
+                path: videosPath + file,
+                likes: Math.floor(Math.random() * 500),
+                dislikes: Math.floor(Math.random() * 100),
+                views: Math.floor(Math.random() * 5000),
+                userLike: null, // null, 'like', or 'dislike'
+                location: locations[index % locations.length] // Assign random location to each video
+            }));
+
+            // Load from localStorage if exists
+            const savedLikes = JSON.parse(localStorage.getItem('videoLikes')) || {};
+            videosData.forEach(video => {
+                if (savedLikes[video.id]) {
+                    video.userLike = savedLikes[video.id].action;
+                    video.likes = savedLikes[video.id].likes;
+                    video.dislikes = savedLikes[video.id].dislikes;
+                }
+            });
+
+            loadMoreVideos();
+        }
+
+        function loadMoreVideos() {
+            let filteredData = videosData;
+
+            // Apply location filter
+            if (currentLocation) {
+                filteredData = videosData.filter(v => v.location === currentLocation);
+            }
+
+            const startIndex = videosLoaded;
+            const endIndex = Math.min(startIndex + videosPerLoad, filteredData.length);
+
+            for (let i = startIndex; i < endIndex; i++) {
+                if (!displayedVideos.find(v => v.id === filteredData[i].id)) {
+                    displayedVideos.push(filteredData[i]);
+                }
+                videosLoaded++;
+            }
+
+            displayVideos();
+        }
+
+        function displayVideos() {
+            const container = document.getElementById('videosContainer');
+
+            // Sort videos
+            let sortedVideos = [...displayedVideos];
+            if (currentSort === 'liked') {
+                sortedVideos.sort((a, b) => b.likes - a.likes);
+            }
+
+            if (sortedVideos.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-icon">📭</div>
+                        <p>No videos found for the selected location.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = sortedVideos.map((video, index) => `
+                <div class="video-card" style="animation-delay: ${index * 0.1}s;">
+                    <div class="video-thumbnail" onclick="openVideoModal('${video.path}')">
+                        <video preload="metadata">
+                            <source src="${video.path}" type="video/mp4">
+                        </video>
+                        <div class="play-overlay">▶</div>
+                    </div>
+
+                    <div class="video-title">${video.title}</div>
+
+                    <div class="video-location">📍 ${video.location}</div>
+
+                    <div class="video-stats">
+                        <div class="stat-item">
+                            <span>👁️ Views</span>
+                            <div class="stat-number">${formatNumber(video.views)}</div>
+                        </div>
+                        <div class="stat-item">
+                            <span>❤️ Likes</span>
+                            <div class="stat-number">${formatNumber(video.likes)}</div>
+                        </div>
+                        <div class="stat-item">
+                            <span>👎 Dislikes</span>
+                            <div class="stat-number">${formatNumber(video.dislikes)}</div>
+                        </div>
+                    </div>
+
+                    <div class="video-actions">
+                        <button class="action-btn ${video.userLike === 'like' ? 'liked' : ''}" onclick="likeVideo(${video.id})">
+                            👍 <span class="like-counter">${video.likes}</span>
+                        </button>
+                        <button class="action-btn ${video.userLike === 'dislike' ? 'disliked' : ''}" onclick="dislikeVideo(${video.id})">
+                            👎 <span class="like-counter">${video.dislikes}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Check if we need to load more videos on scroll
+            observeScrolling();
+        }
+
+        function likeVideo(videoId) {
+            const video = videosData.find(v => v.id === videoId);
+            if (!video) return;
+
+            if (video.userLike === 'like') {
+                // Remove like
+                video.likes--;
+                video.userLike = null;
+            } else if (video.userLike === 'dislike') {
+                // Switch from dislike to like
+                video.dislikes--;
+                video.likes++;
+                video.userLike = 'like';
+            } else {
+                // Add like
+                video.likes++;
+                video.userLike = 'like';
+            }
+
+            saveVideoInteraction(video);
+            displayVideos();
+        }
+
+        function dislikeVideo(videoId) {
+            const video = videosData.find(v => v.id === videoId);
+            if (!video) return;
+
+            if (video.userLike === 'dislike') {
+                // Remove dislike
+                video.dislikes--;
+                video.userLike = null;
+            } else if (video.userLike === 'like') {
+                // Switch from like to dislike
+                video.likes--;
+                video.dislikes++;
+                video.userLike = 'dislike';
+            } else {
+                // Add dislike
+                video.dislikes++;
+                video.userLike = 'dislike';
+            }
+
+            saveVideoInteraction(video);
+            displayVideos();
+        }
+
+        function saveVideoInteraction(video) {
+            let savedLikes = JSON.parse(localStorage.getItem('videoLikes')) || {};
+            savedLikes[video.id] = {
+                action: video.userLike,
+                likes: video.likes,
+                dislikes: video.dislikes
+            };
+            localStorage.setItem('videoLikes', JSON.stringify(savedLikes));
+        }
+
+        function openVideoModal(videoPath) {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+            video.src = videoPath;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+            video.pause();
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function sortVideos(type) {
+            currentSort = type;
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            displayVideos();
+        }
+
+        function filterByLocation() {
+            const locationSelect = document.getElementById('locationFilter');
+            currentLocation = locationSelect.value;
+            videosLoaded = 0;
+            displayedVideos = [];
+            loadMoreVideos();
+        }
+
+        function observeScrolling() {
+            const container = document.getElementById('videosContainer');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && videosLoaded < videosData.length) {
+                        loadMoreVideos();
+                    }
+                });
+            });
+
+            // Observe the last video card
+            const lastCard = container.lastElementChild;
+            if (lastCard && lastCard.classList.contains('video-card')) {
+                observer.observe(lastCard);
+            }
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toString();
+        }
+
+        function goBack() {
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "admin.html";
+            }, 500);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('videoModal');
+            if (event.target === modal) {
+                closeVideoModal();
+            }
+        }
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+            }
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            initializeVideos();
+        });
+    </script>
+</body>
+</html>

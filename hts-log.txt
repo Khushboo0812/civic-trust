@@ -1,0 +1,81 @@
+HTTrack3.49-2+htsswf+htsjava launched on Tue, 04 Nov 2025 18:35:48 at https://pgportal.gov.in/ +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2A25000%f#f -F "Mozilla/4.5 (compatible; HTTrack 3.0x; Windows 98)" -%F "<!-- Mirrored from %s%s by HTTrack Website Copier/3.x [XR&CO'2014], %s -->" -%l "en, *" https://pgportal.gov.in/ -O1 "C:\My Web Sites\modi" +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/Style.css (from https://pgportal.gov.in/NoJScript)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/webfonts/fa-brands-400.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/webfonts/fa-brands-400.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/fa-solid-900.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/fa-solid-900.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-300.eot (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-300.eot? (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-300.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-300.woff (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-300.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-300.svg (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-300italic.eot (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-300italic.eot? (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-300italic.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-300italic.woff (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-300italic.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-300italic.svg (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-italic.eot (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-italic.eot? (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-italic.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-italic.woff (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-italic.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-italic.svg (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-regular.eot (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-regular.eot? (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-regular.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-regular.woff (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-regular.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-regular.svg (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-600.eot (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-600.eot? (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-600.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-600.woff (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-600.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-600.svg (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-600italic.eot (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-600italic.eot? (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-600italic.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-600italic.woff (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-600italic.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-600italic.svg (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-700.eot (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-700.eot? (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-700.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-700.woff (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-700.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-700.svg (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-700italic.eot (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/Content/~/Content/fonts/source-sans-pro-v11-latin-700italic.eot? (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-700italic.woff2 (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-700italic.woff (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-700italic.ttf (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:06	Error: 	"Not Found" (404) at link https://pgportal.gov.in/fonts/source-sans-pro-v11-latin-700italic.svg (from https://pgportal.gov.in/Content/styleLayout?v=xj-u5NGLfNVtHynDXPaKfdVDFQwrLDvj7ATY1F3ryAQ1)
+18:37:07	Warning: 	Moved Permanently for pgportal.gov.in/robots.txt
+18:37:07	Warning: 	Redirected link is identical because of 'URL Hack' option: pgportal.gov.in/robots.txt and https://pgportal.gov.in/robots.txt
+18:37:07	Warning: 	Warning moved treated for pgportal.gov.in/robots.txt (real one is https://pgportal.gov.in/robots.txt)
+18:37:07	Warning: 	Moved Permanently for pgportal.gov.in/pension/
+18:37:07	Warning: 	Redirected link is identical because of 'URL Hack' option: pgportal.gov.in/pension/ and https://pgportal.gov.in/pension/
+18:37:07	Warning: 	File has moved from pgportal.gov.in/pension/ to https://pgportal.gov.in/pension/
+18:37:10	Warning: 	Found for https://pgportal.gov.in/DPG/
+18:37:10	Warning: 	File has moved from https://pgportal.gov.in/DPG/ to /Error/NotFound
+18:37:11	Warning: 	Found for https://pgportal.gov.in/status/Index/DPG/
+18:37:11	Warning: 	File has moved from https://pgportal.gov.in/status/Index/DPG/ to /Error
+18:37:24	Warning: 	Found for https://pgportal.gov.in/Status/Index/DPG/
+18:37:24	Warning: 	File has moved from https://pgportal.gov.in/Status/Index/DPG/ to /Error
+18:37:37	Warning: 	Retry after error 500 (Internal Server Error) at link https://pgportal.gov.in/CPGOFFICE/Content/css (from https://pgportal.gov.in/CPGOFFICE/NoJScript)
+18:37:39	Error: 	"Not Found" (404) at link https://pgportal.gov.in/cpgoffice/CPGRAMS-Help.pdf (from https://pgportal.gov.in/CPGOFFICE/ForgotPassword)
+18:37:39	Warning: 	Retry after error 500 () at link https://pgportal.gov.in/CPGOFFICE/Content/css (from https://pgportal.gov.in/CPGOFFICE/NoJScript)
+18:37:39	Error: 	"Not Found" (404) at link https://pgportal.gov.in/CPGOFFICE/img/boxed-bg.jpg (from https://pgportal.gov.in/CPGOFFICE/Content/AdminLTE.min.css)
+18:37:39	Error: 	"" (500) after 2 retries at link https://pgportal.gov.in/CPGOFFICE/Content/css (from https://pgportal.gov.in/CPGOFFICE/NoJScript)
+
+HTTrack Website Copier/3.49-2 mirror complete in 1 minutes 51 seconds : 233 links scanned, 169 files written (12533125 bytes overall) [9156462 bytes received at 82490 bytes/sec], 4775325 bytes transferred using HTTP compression in 91 files, ratio 25%
+(56 errors, 14 warnings, 0 messages)

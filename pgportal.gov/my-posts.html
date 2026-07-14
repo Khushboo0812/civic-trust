@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Posts - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 50px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 0.6s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stats-display {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: rgba(78, 205, 196, 0.2);
+            border-radius: 20px;
+            border: 1px solid rgba(78, 205, 196, 0.4);
+        }
+
+        .container {
+            padding: 60px 50px 120px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .controls-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+            animation: slideDown 0.6s ease-out;
+            animation-delay: 0.1s;
+        }
+
+        .search-box {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            min-width: 250px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid rgba(78, 205, 196, 0.4);
+            color: #4ecdc4;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-btn.active {
+            background: rgba(78, 205, 196, 0.4);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.2);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #4ecdc4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .post-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            animation: cardSlideUp 0.6s ease-out backwards;
+            overflow: visible;
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .post-card:nth-child(1) { animation-delay: 0.1s; }
+        .post-card:nth-child(2) { animation-delay: 0.2s; }
+        .post-card:nth-child(3) { animation-delay: 0.3s; }
+        .post-card:nth-child(4) { animation-delay: 0.4s; }
+        .post-card:nth-child(5) { animation-delay: 0.5s; }
+        .post-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .post-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .post-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            overflow: hidden;
+        }
+
+        .post-thumbnail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .post-type-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 6px 12px;
+            background: rgba(78, 205, 196, 0.9);
+            color: #ffffff;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+        }
+
+        .play-icon {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+
+        .post-card:hover .play-icon {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        .post-content {
+            padding: 20px;
+        }
+
+        .post-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .post-date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            background: rgba(78, 205, 196, 0.15);
+            border-radius: 12px;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .post-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            background: rgba(76, 175, 80, 0.2);
+            color: #66BB6A;
+            border-radius: 12px;
+            border: 1px solid rgba(102, 187, 106, 0.4);
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-record {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            border: 1px solid rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-record:hover {
+            background: rgba(78, 205, 196, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.2);
+        }
+
+        .btn-delete {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-delete:hover {
+            background: rgba(255, 107, 107, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.2);
+        }
+
+        .post-card.recorded {
+            border: 2px solid rgba(255, 193, 7, 0.5);
+            background: rgba(255, 193, 7, 0.08);
+        }
+
+        .post-card.recorded::before {
+            content: '⭐ RECORDED';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, #FFC107, #FFD54F);
+            color: #000;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+            animation: recordedPulse 2s infinite;
+        }
+
+        @keyframes recordedPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            opacity: 0.7;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+            margin: 5% auto;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            backdrop-filter: blur(20px);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .modal-close {
+            color: #ffd700;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            color: #ffed4e;
+        }
+
+        .modal h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .modal-form input,
+        .modal-form textarea {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+
+        .modal-form input:focus,
+        .modal-form textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .modal-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .modal-btn-save {
+            background: linear-gradient(135deg, #4ecdc4, #44af9e);
+            color: #ffffff;
+        }
+
+        .modal-btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .modal-btn-cancel {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .modal-btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .bottom-options {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px 20px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .option-btn {
+            padding: 13px 28px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px 120px;
+            }
+
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-right {
+                width: 100%;
+            }
+
+            .stats-display {
+                width: 100%;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .controls-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: unset;
+                width: 100%;
+            }
+
+            .filter-buttons {
+                width: 100%;
+            }
+
+            .posts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .post-thumbnail {
+                height: 150px;
+                font-size: 48px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20% auto;
+                padding: 25px;
+            }
+
+            .bottom-options {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .option-btn {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle" style="width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-circle" style="width: 80px; height: 80px; top: 50%; right: 15%; animation-delay: 2s;"></div>
+        <div class="floating-circle" style="width: 120px; height: 120px; bottom: 20%; left: 20%; animation-delay: 4s;"></div>
+    </div>
+
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="page-title">🎬 My Posts</div>
+        </div>
+        <div class="header-right">
+            <div class="stats-display">
+                <div class="stat-item">📊 Total: <span id="totalCount">0</span></div>
+                <div class="stat-item">⭐ Recorded: <span id="recordedCount">0</span></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Controls Section -->
+        <div class="controls-section">
+            <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search posts..." onkeyup="searchPosts()">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterPosts('all')">All</button>
+                <button class="filter-btn" onclick="filterPosts('video')">🎥 Videos</button>
+                <button class="filter-btn" onclick="filterPosts('image')">🖼️ Images</button>
+                <button class="filter-btn" onclick="filterPosts('recorded')">⭐ Recorded</button>
+            </div>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="section-title">📌 Your Content</div>
+        <div class="posts-grid" id="postsGrid">
+            <!-- Posts will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Record Modal -->
+    <div id="recordModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeRecordModal()">&times;</span>
+            <h2>📌 Record This Post</h2>
+            <p style="margin-bottom: 20px; opacity: 0.9;">Add details about this recorded post for your archives.</p>
+            <form class="modal-form" onsubmit="saveRecordedPost(event)">
+                <input type="hidden" id="recordPostId">
+                <input type="text" id="recordTitle" placeholder="Record title..." required>
+                <textarea id="recordDescription" placeholder="Add notes or description..."></textarea>
+                <input type="date" id="recordDate" required>
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn modal-btn-save">✓ Save Record</button>
+                    <button type="button" class="modal-btn modal-btn-cancel" onclick="closeRecordModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="bottom-options">
+        <button class="option-btn" onclick="goBack()">← Back to Admin</button>
+    </div>
+
+    <script>
+        // Sample posts data
+        let postsData = [
+            {
+                id: 1,
+                type: 'video',
+                title: 'Government Initiative - Public Service Announcement',
+                category: 'Government',
+                date: '2024-04-25',
+                views: 1250,
+                likes: 340,
+                shares: 45,
+                thumbnail: '🎥',
+                recorded: false
+            },
+            {
+                id: 2,
+                type: 'image',
+                title: 'Digital India Campaign - Community Event',
+                category: 'Campaign',
+                date: '2024-04-24',
+                views: 890,
+                likes: 267,
+                shares: 32,
+                thumbnail: '🖼️',
+                recorded: false
+            },
+            {
+                id: 3,
+                type: 'video',
+                title: 'Environmental Awareness Workshop',
+                category: 'Environment',
+                date: '2024-04-23',
+                views: 2100,
+                likes: 512,
+                shares: 78,
+                thumbnail: '🎬',
+                recorded: false
+            },
+            {
+                id: 4,
+                type: 'image',
+                title: 'Clean Water Initiative Launch',
+                category: 'Environment',
+                date: '2024-04-22',
+                views: 650,
+                likes: 189,
+                shares: 22,
+                thumbnail: '📸',
+                recorded: false
+            },
+            {
+                id: 5,
+                type: 'video',
+                title: 'Anti-Corruption Campaign Documentary',
+                category: 'Campaign',
+                date: '2024-04-21',
+                views: 3450,
+                likes: 921,
+                shares: 156,
+                thumbnail: '🎥',
+                recorded: false
+            },
+            {
+                id: 6,
+                type: 'image',
+                title: 'Renewable Energy Solar Panel Installation',
+                category: 'Environment',
+                date: '2024-04-20',
+                views: 1123,
+                likes: 398,
+                shares: 56,
+                thumbnail: '☀️',
+                recorded: false
+            },
+            {
+                id: 7,
+                type: 'video',
+                title: 'Public Health Campaign - Vaccination Drive',
+                category: 'Health',
+                date: '2024-04-19',
+                views: 2876,
+                likes: 756,
+                shares: 92,
+                thumbnail: '🎬',
+                recorded: false
+            },
+            {
+                id: 8,
+                type: 'image',
+                title: 'Community Development Project Photos',
+                category: 'Infrastructure',
+                date: '2024-04-18',
+                views: 945,
+                likes: 312,
+                shares: 38,
+                thumbnail: '🏘️',
+                recorded: false
+            }
+        ];
+
+        let posts = [...postsData];
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Load posts from localStorage
+        function loadPostsFromStorage() {
+            const storedPosts = JSON.parse(localStorage.getItem('userPosts')) || [];
+
+            // Add uploaded posts to the beginning
+            storedPosts.forEach(post => {
+                // Determine thumbnail emoji based on type
+                let thumbnail = post.type === 'video' ? '🎥' : '📸';
+
+                const formattedPost = {
+                    id: post.id,
+                    type: post.type,
+                    title: post.title,
+                    category: post.category,
+                    date: post.date,
+                    views: post.views || Math.floor(Math.random() * 3000),
+                    likes: post.likes || Math.floor(Math.random() * 500),
+                    shares: post.shares || Math.floor(Math.random() * 100),
+                    thumbnail: thumbnail,
+                    recorded: post.recorded || false,
+                    fileData: post.fileData
+                };
+
+                // Add to beginning of array
+                posts.unshift(formattedPost);
+            });
+        }
+
+        function displayPosts() {
+            const grid = document.getElementById('postsGrid');
+            let filteredPosts = posts;
+
+            // Apply search filter
+            if (currentSearch) {
+                filteredPosts = filteredPosts.filter(post =>
+                    post.title.toLowerCase().includes(currentSearch.toLowerCase())
+                );
+            }
+
+            // Apply category filter
+            if (currentFilter !== 'all') {
+                if (currentFilter === 'recorded') {
+                    filteredPosts = filteredPosts.filter(post => post.recorded);
+                } else {
+                    filteredPosts = filteredPosts.filter(post => post.type === currentFilter);
+                }
+            }
+
+            if (filteredPosts.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <p>No posts found. Try a different search or filter.</p>
+                    </div>
+                `;
+                updateStats();
+                return;
+            }
+
+            grid.innerHTML = filteredPosts.map((post, index) => `
+                <div class="post-card ${post.recorded ? 'recorded' : ''}" style="animation-delay: ${index * 0.1}s;">
+                    <div class="post-thumbnail">
+                        <span class="post-type-badge">${post.type === 'video' ? '🎥 VIDEO' : '🖼️ IMAGE'}</span>
+                        ${post.type === 'video' ? '<div class="play-icon">▶</div>' : ''}
+                        <span style="font-size: 64px; position: relative; z-index: 1;">${post.thumbnail}</span>
+                    </div>
+
+                    <div class="post-content">
+                        <div class="post-title">${escapeHtml(post.title)}</div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px;">
+                            <div class="post-date">📅 ${post.date}</div>
+                            <span style="display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; background: rgba(78, 205, 196, 0.25); color: #4ecdc4; border: 1px solid rgba(78, 205, 196, 0.4);">${post.category}</span>
+                        </div>
+
+                        <div class="post-stats">
+                            <div class="stat-badge">👁️ ${post.views}</div>
+                            <div class="stat-badge">❤️ ${post.likes}</div>
+                            <div class="stat-badge">📤 ${post.shares}</div>
+                        </div>
+
+                        ${post.recorded ? '<div class="post-status">✓ Recorded</div>' : ''}
+
+                        <div class="post-actions">
+                            <button class="action-btn btn-record" onclick="openRecordModal(${post.id})">${post.recorded ? '✏️ Edit Record' : '📌 Record'}</button>
+                            <button class="action-btn btn-delete" onclick="deletePost(${post.id})">🗑️ Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            updateStats();
+        }
+
+        function searchPosts() {
+            currentSearch = document.getElementById('searchBox').value;
+            displayPosts();
+        }
+
+        function filterPosts(category) {
+            currentFilter = category;
+
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            displayPosts();
+        }
+
+        function openRecordModal(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                document.getElementById('recordPostId').value = postId;
+                document.getElementById('recordTitle').value = post.title;
+                document.getElementById('recordDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('recordDescription').value = '';
+                document.getElementById('recordModal').style.display = 'block';
+            }
+        }
+
+        function closeRecordModal() {
+            document.getElementById('recordModal').style.display = 'none';
+        }
+
+        function saveRecordedPost(event) {
+            event.preventDefault();
+            const postId = parseInt(document.getElementById('recordPostId').value);
+            const post = posts.find(p => p.id === postId);
+
+            if (post) {
+                post.recorded = true;
+                alert(`✓ Post recorded successfully!\n\nTitle: ${document.getElementById('recordTitle').value}\nDate: ${document.getElementById('recordDate').value}`);
+                closeRecordModal();
+                displayPosts();
+            }
+        }
+
+        function deletePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post && confirm(`🗑️ Are you sure you want to delete "${post.title}"?`)) {
+                posts = posts.filter(p => p.id !== postId);
+                alert('✓ Post deleted successfully!');
+                displayPosts();
+            }
+        }
+
+        function updateStats() {
+            const total = posts.length;
+            const recorded = posts.filter(p => p.recorded).length;
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('recordedCount').textContent = recorded;
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function goBack() {
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "admin.html";
+            }, 500);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('recordModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Load posts on page load
+        loadPostsFromStorage();
+        displayPosts();
+
+        // Optionally save to localStorage
+        function savePosts() {
+            localStorage.setItem('adminPosts', JSON.stringify(posts));
+        }
+
+        // Auto-save every 30 seconds
+        setInterval(savePosts, 30000);
+    </script>
+</body>
+</html>

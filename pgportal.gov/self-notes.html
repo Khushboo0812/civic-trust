@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self Notes - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 50px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 0.6s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            padding: 60px 50px 120px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .add-note-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 40px;
+            animation: cardSlideUp 0.6s ease-out;
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #4ecdc4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group select option {
+            background: #667eea;
+            color: #ffffff;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ecdc4, #44af9e);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff6b6b, #ff8787);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .notes-section {
+            margin-top: 50px;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .note-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            animation: noteSlideIn 0.5s ease-out backwards;
+        }
+
+        @keyframes noteSlideIn {
+            from {
+                transform: scale(0.8) translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .note-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            border-color: rgba(78, 205, 196, 0.4);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .note-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffd700;
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .note-priority {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .priority-high {
+            background: rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.5);
+        }
+
+        .priority-medium {
+            background: rgba(255, 193, 7, 0.3);
+            color: #FFC107;
+            border: 1px solid rgba(255, 193, 7, 0.5);
+        }
+
+        .priority-low {
+            background: rgba(76, 175, 80, 0.3);
+            color: #66BB6A;
+            border: 1px solid rgba(102, 187, 106, 0.5);
+        }
+
+        .note-category {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            border: 1px solid rgba(78, 205, 196, 0.4);
+            margin-bottom: 15px;
+        }
+
+        .note-content {
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.85;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+
+        .note-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            opacity: 0.7;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+        }
+
+        .note-date {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .notification-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+        }
+
+        .notification-badge {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .notification-enabled {
+            background: #66BB6A;
+        }
+
+        .notification-disabled {
+            background: #999;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .note-actions button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-edit {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            border: 1px solid rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-edit:hover {
+            background: rgba(78, 205, 196, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-delete:hover {
+            background: rgba(255, 107, 107, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            opacity: 0.7;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .bottom-options {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px 20px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .option-btn {
+            padding: 13px 28px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px 120px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-options {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .option-btn {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle" style="width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-circle" style="width: 80px; height: 80px; top: 50%; right: 15%; animation-delay: 2s;"></div>
+        <div class="floating-circle" style="width: 120px; height: 120px; bottom: 20%; left: 20%; animation-delay: 4s;"></div>
+    </div>
+
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="page-title">📝 Self Notes</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Add Note Form -->
+        <div class="add-note-section">
+            <div class="section-title">✏️ Create New Note</div>
+
+            <div class="form-group">
+                <label>Note Title</label>
+                <input type="text" id="noteTitle" placeholder="Enter note title..." maxlength="100">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="noteCategory">
+                        <option value="General">General</option>
+                        <option value="Important">Important</option>
+                        <option value="Task">Task</option>
+                        <option value="Reminder">Reminder</option>
+                        <option value="Meeting">Meeting</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Priority Level</label>
+                    <select id="notePriority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Note Content</label>
+                <textarea id="noteContent" placeholder="Write your note here..." maxlength="500"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Set Notification</label>
+                    <select id="notificationTime">
+                        <option value="none">No Notification</option>
+                        <option value="5min">5 minutes</option>
+                        <option value="15min">15 minutes</option>
+                        <option value="30min">30 minutes</option>
+                        <option value="1hour">1 hour</option>
+                        <option value="1day">1 day</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Due Date (Optional)</label>
+                    <input type="date" id="dueDate">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="addNote()">📌 Save Note</button>
+                <button class="btn btn-secondary" onclick="clearForm()">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <!-- Notes Display -->
+        <div class="notes-section">
+            <div class="section-title" id="notesCountTitle">📌 Your Notes (0)</div>
+            <div class="notes-grid" id="notesContainer">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📋</div>
+                    <p>No notes yet. Create your first note to get started!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-options">
+        <button class="option-btn" onclick="goBack()">← Back to Admin</button>
+    </div>
+
+    <script>
+        let notes = JSON.parse(localStorage.getItem('adminNotes')) || [];
+
+        function addNote() {
+            const title = document.getElementById('noteTitle').value.trim();
+            const content = document.getElementById('noteContent').value.trim();
+            const category = document.getElementById('noteCategory').value;
+            const priority = document.getElementById('notePriority').value;
+            const notificationTime = document.getElementById('notificationTime').value;
+            const dueDate = document.getElementById('dueDate').value;
+
+            if (!title || !content) {
+                alert('⚠️ Please fill in title and content!');
+                return;
+            }
+
+            const note = {
+                id: Date.now(),
+                title,
+                content,
+                category,
+                priority,
+                notificationTime,
+                dueDate,
+                createdAt: new Date().toLocaleString(),
+                isNotificationEnabled: notificationTime !== 'none'
+            };
+
+            notes.unshift(note);
+            localStorage.setItem('adminNotes', JSON.stringify(notes));
+
+            clearForm();
+            displayNotes();
+            showSuccessAnimation();
+
+            if (note.isNotificationEnabled) {
+                showNotificationAlert(note.title, notificationTime);
+            }
+        }
+
+        function deleteNote(id) {
+            if (confirm('🗑️ Are you sure you want to delete this note?')) {
+                notes = notes.filter(note => note.id !== id);
+                localStorage.setItem('adminNotes', JSON.stringify(notes));
+                displayNotes();
+                showDeleteAnimation();
+            }
+        }
+
+        function editNote(id) {
+            const note = notes.find(n => n.id === id);
+            if (note) {
+                document.getElementById('noteTitle').value = note.title;
+                document.getElementById('noteContent').value = note.content;
+                document.getElementById('noteCategory').value = note.category;
+                document.getElementById('notePriority').value = note.priority;
+                document.getElementById('notificationTime').value = note.notificationTime;
+                document.getElementById('dueDate').value = note.dueDate;
+
+                deleteNote(id);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteContent').value = '';
+            document.getElementById('noteCategory').value = 'General';
+            document.getElementById('notePriority').value = 'Medium';
+            document.getElementById('notificationTime').value = 'none';
+            document.getElementById('dueDate').value = '';
+        }
+
+        function displayNotes() {
+            const container = document.getElementById('notesContainer');
+            const countTitle = document.getElementById('notesCountTitle');
+
+            countTitle.textContent = `📌 Your Notes (${notes.length})`;
+
+            if (notes.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <p>No notes yet. Create your first note to get started!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = notes.map((note, index) => `
+                <div class="note-card" style="animation-delay: ${index * 0.1}s;">
+                    <div class="note-header">
+                        <div class="note-title">${escapeHtml(note.title)}</div>
+                        <span class="note-priority priority-${note.priority.toLowerCase()}">
+                            ${note.priority}
+                        </span>
+                    </div>
+
+                    <span class="note-category">${note.category}</span>
+
+                    <div class="note-content">
+                        ${escapeHtml(note.content)}
+                    </div>
+
+                    <div class="note-meta">
+                        <div class="note-date">
+                            <small>📅 ${formatDate(note.createdAt)}</small>
+                            ${note.dueDate ? `<small>⏰ Due: ${note.dueDate}</small>` : ''}
+                        </div>
+                        <div class="notification-status">
+                            <div class="notification-badge ${note.isNotificationEnabled ? 'notification-enabled' : 'notification-disabled'}"></div>
+                            <span>${note.isNotificationEnabled ? `Alert: ${note.notificationTime}` : 'No alert'}</span>
+                        </div>
+                    </div>
+
+                    <div class="note-actions">
+                        <button class="note-actions button btn-edit" onclick="editNote(${note.id})">✏️ Edit</button>
+                        <button class="note-actions button btn-delete" onclick="deleteNote(${note.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function goBack() {
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "admin.html";
+            }, 500);
+        }
+
+        function showSuccessAnimation() {
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes successPulse {
+                    0%, 100% { transform: scale(1); }
+                    50% { transform: scale(1.05); }
+                }
+            `;
+            document.head.appendChild(style);
+            alert('✅ Note saved successfully!');
+        }
+
+        function showDeleteAnimation() {
+            alert('✅ Note deleted!');
+        }
+
+        function showNotificationAlert(title, time) {
+            alert(`🔔 Notification set for "${title}" in ${time}`);
+        }
+
+        // Display notes on page load
+        displayNotes();
+
+        // Auto-save notes every 30 seconds
+        setInterval(() => {
+            localStorage.setItem('adminNotes', JSON.stringify(notes));
+        }, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Portal - Empower & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid rgba(78, 205, 196, 0.4);
+            color: #4ecdc4;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-btn:hover {
+            background: rgba(78, 205, 196, 0.4);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 50px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ecdc4, #44af9e);
+            color: #ffffff;
+            box-shadow: 0 5px 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #4ecdc4;
+            border: 2px solid rgba(78, 205, 196, 0.6);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(78, 205, 196, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .container {
+            padding: 60px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            animation: slideDown 0.6s ease-out;
+            animation-delay: 0.1s;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid rgba(78, 205, 196, 0.4);
+            color: #4ecdc4;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .filter-btn.active {
+            background: rgba(78, 205, 196, 0.4);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .ngos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .ngo-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: cardSlideUp 0.6s ease-out backwards;
+            position: relative;
+            overflow: visible;
+        }
+
+        .ngo-card:nth-child(1) { animation-delay: 0.1s; }
+        .ngo-card:nth-child(2) { animation-delay: 0.2s; }
+        .ngo-card:nth-child(3) { animation-delay: 0.3s; }
+        .ngo-card:nth-child(4) { animation-delay: 0.4s; }
+        .ngo-card:nth-child(5) { animation-delay: 0.5s; }
+        .ngo-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .ngo-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .ngo-header {
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.2), rgba(102, 126, 234, 0.2));
+            position: relative;
+        }
+
+        .ngo-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 12px;
+            background: rgba(76, 175, 80, 0.8);
+            color: #ffffff;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .ngo-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 8px;
+        }
+
+        .ngo-category {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(78, 205, 196, 0.3);
+            border-radius: 12px;
+            font-size: 11px;
+            color: #4ecdc4;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .ngo-description {
+            font-size: 13px;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        .ngo-content {
+            padding: 20px 25px;
+        }
+
+        .ngo-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.85;
+        }
+
+        .ngo-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #4ecdc4;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.7;
+            text-transform: uppercase;
+        }
+
+        .ngo-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 14px;
+        }
+
+        .rating-number {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .ngo-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(78, 205, 196, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .action-btn:hover {
+            background: rgba(78, 205, 196, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            opacity: 0.7;
+        }
+
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.5s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .stat-card-number {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-card-label {
+            font-size: 14px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffd700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            color: #ffd700;
+            margin: 20px 0;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .modal-btn-submit {
+            background: linear-gradient(135deg, #4ecdc4, #44af9e);
+            color: #ffffff;
+        }
+
+        .modal-btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .modal-btn-cancel {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .modal-btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .bottom-nav-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bottom-nav-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                padding: 40px 20px 100px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: unset;
+            }
+
+            .ngos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-nav {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .bottom-nav-btn {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle" style="width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-circle" style="width: 80px; height: 80px; top: 50%; right: 15%; animation-delay: 2s;"></div>
+        <div class="floating-circle" style="width: 120px; height: 120px; bottom: 20%; left: 20%; animation-delay: 4s;"></div>
+    </div>
+
+    <header class="header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="logo">🤝 NGO Portal</div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="openRegisterModal()">✏️ Register NGO</button>
+            <button class="nav-btn" onclick="scrollToNGOs()">Browse</button>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>🌟 Empower & Connect Communities</h1>
+        <p>Join thousands of NGOs working to create positive change. Register your organization, discover partners, and make an impact.</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="openRegisterModal()">📝 Register Your NGO</button>
+            <button class="btn btn-secondary" onclick="scrollToNGOs()">Explore NGOs</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Statistics Section -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-card-number" id="totalNGOs">0</div>
+                <div class="stat-card-label">NGOs Registered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-number">2.5M+</div>
+                <div class="stat-card-label">People Impacted</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-number">₹500Cr</div>
+                <div class="stat-card-label">Funds Channeled</div>
+            </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div id="ngoSection">
+            <div class="section-title">🔍 Discover NGOs</div>
+            <div class="controls">
+                <input type="text" class="search-box" id="searchInput" placeholder="🔍 Search NGOs by name or category..." onkeyup="filterNGOs()">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterByCategory('')">All</button>
+                    <button class="filter-btn" onclick="filterByCategory('Education')">📚 Education</button>
+                    <button class="filter-btn" onclick="filterByCategory('Health')">🏥 Health</button>
+                    <button class="filter-btn" onclick="filterByCategory('Environment')">🌍 Environment</button>
+                    <button class="filter-btn" onclick="filterByCategory('Women')">👩 Women</button>
+                    <button class="filter-btn" onclick="filterByCategory('Children')">👶 Children</button>
+                </div>
+            </div>
+
+            <!-- NGOs Grid -->
+            <div class="ngos-grid" id="ngosGrid">
+                <!-- NGOs will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeRegisterModal()">&times;</span>
+            <h2 class="modal-title">📝 Register Your NGO</h2>
+            <form onsubmit="registerNGO(event)">
+                <div class="form-group">
+                    <label>NGO Name *</label>
+                    <input type="text" id="ngoName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="ngoCategory" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; color: #fff; font-family: Poppins; font-size: 13px;" required>
+                        <option value="">Select Category</option>
+                        <option value="Education">📚 Education</option>
+                        <option value="Health">🏥 Health</option>
+                        <option value="Environment">🌍 Environment</option>
+                        <option value="Women">👩 Women Empowerment</option>
+                        <option value="Children">👶 Child Care</option>
+                        <option value="Other">🌐 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Contact Email *</label>
+                    <input type="email" id="ngoEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="ngoPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="ngoDesc" required></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn modal-btn-submit">✓ Register</button>
+                    <button type="button" class="modal-btn modal-btn-cancel" onclick="closeRegisterModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="bottom-nav-btn" onclick="goBack()">← Back to Admin</button>
+    </div>
+
+    <script>
+        // Sample NGOs data
+        let ngosData = [
+            {
+                id: 1,
+                name: 'Bright Future Foundation',
+                category: 'Education',
+                description: 'Providing quality education to underprivileged children across rural areas.',
+                email: 'info@brightfuture.org',
+                phone: '+91-9876543210',
+                location: 'Delhi, India',
+                founded: 2015,
+                members: 250,
+                projects: 12,
+                rating: 4.8,
+                verified: true
+            },
+            {
+                id: 2,
+                name: 'Green Earth Initiative',
+                category: 'Environment',
+                description: 'Committed to environmental conservation and sustainable development.',
+                email: 'contact@greenearthorg',
+                phone: '+91-9876543211',
+                location: 'Mumbai, India',
+                founded: 2012,
+                members: 180,
+                projects: 8,
+                rating: 4.6,
+                verified: true
+            },
+            {
+                id: 3,
+                name: 'Health & Wellness Network',
+                category: 'Health',
+                description: 'Improving healthcare accessibility in remote communities.',
+                email: 'support@healthnetwork.org',
+                phone: '+91-9876543212',
+                location: 'Bangalore, India',
+                founded: 2018,
+                members: 320,
+                projects: 15,
+                rating: 4.9,
+                verified: true
+            },
+            {
+                id: 4,
+                name: 'Women Empowerment League',
+                category: 'Women',
+                description: 'Empowering women through skill development and entrepreneurship programs.',
+                email: 'hello@womenempowered.org',
+                phone: '+91-9876543213',
+                location: 'Pune, India',
+                founded: 2016,
+                members: 400,
+                projects: 20,
+                rating: 4.7,
+                verified: true
+            },
+            {
+                id: 5,
+                name: 'Children Care Center',
+                category: 'Children',
+                description: 'Protecting and nurturing children from vulnerable backgrounds.',
+                email: 'contact@childrencare.in',
+                phone: '+91-9876543214',
+                location: 'Chennai, India',
+                founded: 2014,
+                members: 150,
+                projects: 6,
+                rating: 4.5,
+                verified: true
+            },
+            {
+                id: 6,
+                name: 'Community Development Trust',
+                category: 'Other',
+                description: 'Building sustainable communities through holistic development programs.',
+                email: 'info@communitytrust.org',
+                phone: '+91-9876543215',
+                location: 'Kolkata, India',
+                founded: 2013,
+                members: 280,
+                projects: 18,
+                rating: 4.6,
+                verified: true
+            }
+        ];
+
+        let allNGOs = [...ngosData];
+        let currentFilter = '';
+        let displayedNGOs = allNGOs;
+
+        function displayNGOs() {
+            const grid = document.getElementById('ngosGrid');
+            const totalNGOs = document.getElementById('totalNGOs');
+
+            if (displayedNGOs.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-icon">🔍</div>
+                        <p>No NGOs found. Try a different search or category.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            totalNGOs.textContent = allNGOs.length;
+
+            grid.innerHTML = displayedNGOs.map((ngo, index) => `
+                <div class="ngo-card" style="animation-delay: ${index * 0.1}s;">
+                    <div class="ngo-header">
+                        ${ngo.verified ? '<div class="ngo-badge">✓ Verified</div>' : ''}
+                        <div class="ngo-name">${ngo.name}</div>
+                        <span class="ngo-category">${ngo.category}</span>
+                        <div class="ngo-description">${ngo.description}</div>
+                    </div>
+
+                    <div class="ngo-content">
+                        <div class="ngo-info">
+                            <div class="info-item">📍 ${ngo.location}</div>
+                            <div class="info-item">📞 ${ngo.phone}</div>
+                            <div class="info-item">📧 ${ngo.email}</div>
+                            <div class="info-item">📅 Founded: ${ngo.founded}</div>
+                        </div>
+
+                        <div class="ngo-stats">
+                            <div class="stat">
+                                <div class="stat-number">${ngo.members}</div>
+                                <div class="stat-label">Members</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">${ngo.projects}</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                        </div>
+
+                        <div class="ngo-rating">
+                            <div class="stars">${'⭐'.repeat(Math.floor(ngo.rating))} ${ngo.rating % 1 !== 0 ? '✨' : ''}</div>
+                            <div class="rating-number">${ngo.rating}/5.0</div>
+                        </div>
+
+                        <div class="ngo-actions">
+                            <button class="action-btn" onclick="alert('💬 Contact details shared: ${ngo.email}')">📧 Contact</button>
+                            <button class="action-btn" onclick="alert('❤️ Support registered for ${ngo.name}')">💝 Support</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterNGOs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            displayedNGOs = allNGOs.filter(ngo => {
+                const matchesSearch = ngo.name.toLowerCase().includes(searchTerm) ||
+                                    ngo.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !currentFilter || ngo.category === currentFilter;
+                return matchesSearch && matchesCategory;
+            });
+            displayNGOs();
+        }
+
+        function filterByCategory(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (event) {
+                event.target.classList.add('active');
+            }
+            displayedNGOs = category ? allNGOs.filter(ngo => ngo.category === category) : [...allNGOs];
+            displayNGOs();
+        }
+
+        function openRegisterModal() {
+            document.getElementById('registerModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function registerNGO(event) {
+            event.preventDefault();
+            const newNGO = {
+                id: allNGOs.length + 1,
+                name: document.getElementById('ngoName').value,
+                category: document.getElementById('ngoCategory').value,
+                description: 'New NGO registered through portal',
+                email: document.getElementById('ngoEmail').value,
+                phone: document.getElementById('ngoPhone').value,
+                location: 'To be updated',
+                founded: new Date().getFullYear(),
+                members: 1,
+                projects: 0,
+                rating: 4.0,
+                verified: false
+            };
+
+            allNGOs.unshift(newNGO);
+            displayedNGOs = [...allNGOs];
+            displayNGOs();
+            closeRegisterModal();
+            alert(`✅ NGO "${newNGO.name}" registered successfully!`);
+            document.querySelector('form').reset();
+        }
+
+        function scrollToNGOs() {
+            document.getElementById('ngoSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function goBack() {
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "admin.html";
+            }, 500);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('registerModal');
+            if (event.target === modal) {
+                closeRegisterModal();
+            }
+        }
+
+        // Display NGOs on page load
+        displayNGOs();
+    </script>
+</body>
+</html>

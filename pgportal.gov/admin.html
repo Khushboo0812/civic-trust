@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sanskar - Control Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 50px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1;
+            animation: slideLeft 0.6s ease-out;
+        }
+
+        @keyframes slideLeft {
+            from {
+                transform: translateX(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .admin-pic {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 3px solid #ffd700;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+            animation: popIn 0.6s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .admin-pic:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .admin-name {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-name.hidden {
+            opacity: 0;
+            transform: translateX(-20px);
+            pointer-events: none;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1;
+            animation: slideRight 0.6s ease-out;
+        }
+
+        @keyframes slideRight {
+            from {
+                transform: translateX(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 32px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .toggle-switch.active {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            border-color: #66BB6A;
+            box-shadow: 0 0 15px rgba(102, 187, 106, 0.4);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(28px);
+            box-shadow: 0 2px 12px rgba(102, 187, 106, 0.4);
+        }
+
+        .dashboard {
+            padding: 60px 50px 120px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            animation: cardSlideUp 0.6s ease-out backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes cardSlideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .card p {
+            opacity: 0.85;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            gap: 15px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .stat:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .upload-section {
+            text-align: center;
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            padding: 45px;
+            margin: 20px 0;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            overflow: hidden;
+        }
+
+        .upload-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #4ecdc4;
+            background: rgba(78, 205, 196, 0.08);
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(78, 205, 196, 0.2);
+        }
+
+        .upload-area:hover::before, .upload-area.dragover::before {
+            opacity: 1;
+        }
+
+        .upload-area input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .upload-area p {
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        .preview {
+            margin-top: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .preview-item {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: zoomIn 0.3s ease-out;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .preview-item:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.3);
+            border-color: #4ecdc4;
+        }
+
+        .preview-item img, .preview-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8787);
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+            z-index: 10;
+        }
+
+        .remove-btn:hover {
+            transform: scale(1.2) rotate(90deg);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.5);
+        }
+
+        .posts-section {
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .posts-section::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .posts-section::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .posts-section::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .posts-section::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .post-item {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            animation: slideInLeft 0.4s ease-out backwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .post-item:hover {
+            background: rgba(78, 205, 196, 0.15);
+            border-left-color: #4ecdc4;
+            transform: translateX(5px);
+        }
+
+        .post-thumb {
+            width: 65px;
+            height: 65px;
+            border-radius: 10px;
+            margin-right: 15px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .post-item:hover .post-thumb {
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px rgba(78, 205, 196, 0.3);
+        }
+
+        .post-details {
+            flex: 1;
+        }
+
+        .post-details strong {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .post-details small {
+            color: #b0b0b0;
+            font-size: 12px;
+        }
+
+        .ngo-box {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 20;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .ngo-box:hover {
+            width: 280px;
+            height: auto;
+            border-radius: 20px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(78, 205, 196, 0.4);
+            animation: none;
+        }
+
+        .ngo-box .collapsed {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .ngo-box .expanded {
+            display: none;
+        }
+
+        .ngo-box:hover .collapsed {
+            display: none;
+        }
+
+        .ngo-box:hover .expanded {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .ngo-box h4 {
+            margin: 0 0 15px 0;
+            color: #4ecdc4;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .ngo-box input {
+            width: 100%;
+            margin: 8px 0;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .ngo-box input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 10px rgba(78, 205, 196, 0.2);
+        }
+
+        .ngo-box input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .ngo-box button {
+            width: 100%;
+            margin: 12px 0 0 0;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #4ecdc4, #44af9e);
+            color: #ffffff;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ngo-box button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #44af9e, #3a9b85);
+            box-shadow: 0 6px 18px rgba(78, 205, 196, 0.3);
+        }
+
+        .ngo-box button:active {
+            transform: translateY(0px);
+        }
+
+        .bottom-options {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px 20px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .option-btn {
+            padding: 13px 28px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .option-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            background: linear-gradient(135deg, #4ecdc4, #ff6b6b);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .option-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) translateX(20px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-50px) translateX(-20px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-30px) translateX(20px) rotate(270deg);
+            }
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            opacity: 0.85;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        ul li:hover {
+            opacity: 1;
+            padding-left: 35px;
+            color: #4ecdc4;
+        }
+
+        ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4ecdc4;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                padding: 40px 20px 120px;
+            }
+
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .bottom-options {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .option-btn {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+
+            .ngo-box:hover {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle" style="width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-circle" style="width: 80px; height: 80px; top: 50%; right: 15%; animation-delay: 2s;"></div>
+        <div class="floating-circle" style="width: 120px; height: 120px; bottom: 20%; left: 20%; animation-delay: 4s;"></div>
+    </div>
+    <header class="header">
+        <div class="admin-profile">
+            <img src="https://via.placeholder.com/50" alt="Admin Profile" class="admin-pic">
+            <div class="admin-name" id="adminName">Admin Sanskar</div>
+        </div>
+        <div class="toggle-container">
+            <span class="toggle-label">Hide Name</span>
+            <div class="toggle-switch" id="nameToggle" onclick="toggleName()">
+                <div class="toggle-slider"></div>
+            </div>
+        </div>
+    </header>
+    <main class="dashboard">
+        <div class="card" style="cursor: pointer;" onclick="openSystemObserver()">
+            <h3>System Overview</h3>
+            <p>Monitor real-time data and system health.</p>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">18,234</div>
+                    <div>Active Users</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">56</div>
+                    <div>Followers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">89%</div>
+                    <div>Watch time</div>
+                </div>
+            </div>
+            <p style="margin-top: 15px; font-size: 12px; color: #4ecdc4; font-weight: 600;">👉 Click to view detailed analytics</p>
+        </div>
+        <div class="card" style="cursor: pointer;" onclick="openSelfNotes()">
+            <h3>Self notes</h3>
+            <p>Have to update about the pollution levels in the area.</p>
+            <canvas id="analyticsChart" width="300" height="150"></canvas>
+            <p style="margin-top: 15px; font-size: 12px; color: #4ecdc4; font-weight: 600;">👉 Click to manage your notes</p>
+        </div>
+        <div class="card" style="cursor: pointer;" onclick="openNotifications()">
+            <h3>Notifications</h3>
+            <p>Manage alerts and system messages.</p>
+            <ul>
+                <li>Server maintenance scheduled for tonight.</li>
+                <li>New user registrations: +50 today.</li>
+                <li>Security update applied successfully.</li>
+            </ul>
+            <p style="margin-top: 15px; font-size: 12px; color: #4ecdc4; font-weight: 600;">👉 Click to view latest news</p>
+        </div>
+        <div class="card">
+            <h3>Quick Actions</h3>
+            <p>Perform common administrative tasks.</p>
+            <button class="option-btn" style="margin: 10px 0;">Backup Data</button>
+            <button class="option-btn" style="margin: 10px 0;">Generate Report</button>
+        </div>
+        <div class="card">
+            <h3>Media Upload</h3>
+            <p>Post pictures and videos with ease.</p>
+            <div class="upload-section">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; opacity: 0.9;">Select Category</label>
+                    <select id="mediaCategory" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-family: 'Poppins', sans-serif; font-size: 13px;">
+                        <option value="General">General</option>
+                        <option value="Government">Government Initiative</option>
+                        <option value="Environment">Environment</option>
+                        <option value="Health">Health & Wellness</option>
+                        <option value="Education">Education</option>
+                        <option value="Infrastructure">Infrastructure</option>
+                        <option value="Campaign">Campaign</option>
+                        <option value="News">News Update</option>
+                    </select>
+                </div>
+                <div class="upload-area" id="uploadArea">
+                    <p>Drag & drop images/videos here or click to select</p>
+                    <input type="file" id="fileInput" multiple accept="image/*,video/*">
+                </div>
+                <div class="preview" id="preview"></div>
+                <button class="option-btn" onclick="postMedia()">Post Media</button>
+            </div>
+        </div>
+        <div class="card" style="cursor: pointer;" onclick="openMyPosts()">
+            <h3>My Posts</h3>
+            <p>View your recent media posts.</p>
+            <div class="posts-section" id="postsSection">
+                <!-- Posts will be dynamically added here -->
+            </div>
+            <p style="margin-top: 15px; font-size: 12px; color: #4ecdc4; font-weight: 600;">👉 Click to manage all posts</p>
+        </div>
+    </main>
+    <div class="ngo-box" id="ngoBox">
+        <div class="collapsed">NGO</div>
+        <div class="expanded">
+            <h4>Apply for NGO Portal</h4>
+            <input type="text" placeholder="Your Name" id="ngoName">
+            <input type="email" placeholder="Your Email" id="ngoEmail">
+            <button onclick="applyForNGO()">Apply</button>
+        </div>
+    </div>
+    <div class="bottom-options">
+        <button class="option-btn" onclick="navigateTo('admin')">Admin Page</button>
+        <button class="option-btn" onclick="goToMedia()">Media</button>
+        <button class="option-btn" onclick="navigateTo('ngo')">NGO</button>
+    </div>
+
+    <script>
+        // Set authentication flag when admin page loads (user is logged in)
+        sessionStorage.setItem('isLoggedIn', 'true');
+
+        function openSystemObserver() {
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "system-observer.html";
+            }, 500);
+        }
+
+        function openSelfNotes() {
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "self-notes.html";
+            }, 500);
+        }
+
+        function openNotifications() {
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "notifications.html";
+            }, 500);
+        }
+
+        function openMyPosts() {
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "my-posts.html";
+            }, 500);
+        }
+
+        function goToMedia() {
+            // Set session flag for authentication
+            sessionStorage.setItem('isLoggedIn', 'true');
+            document.body.style.transition = "opacity 0.5s ease";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = "media.html";
+            }, 500);
+        }
+
+        function navigateTo(page) {
+    document.body.style.transition = "opacity 0.5s ease";
+    document.body.style.opacity = "0";
+
+    setTimeout(function() {
+        const p = String(page).toLowerCase();
+        if (p === 'admin') {
+            window.location.href = "admin.html";
+        } else if (p === 'ngo') {
+            window.location.href = "NGOs.html";
+        } else if (p === 'media') {
+            window.location.href = "media.html";
+        } else {
+            alert("Unknown page: " + page);
+            document.body.style.opacity = "1";
+        }
+    }, 500);
+}
+
+        // Toggle admin name visibilile
+
+        function toggleName() {
+            const toggle = document.getElementById('nameToggle');
+            const name = document.getElementById('adminName');
+            toggle.classList.toggle('active');
+            name.classList.toggle('hidden');
+        }
+
+        // Simple chart for analytics (using Canvas API)
+        const canvas = document.getElementById('analyticsChart');
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffd700';
+        ctx.fillRect(50, 100, 50, 50);
+        ctx.fillRect(150, 50, 50, 100);
+        ctx.fillRect(250, 75, 50, 75);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '12px Arial';
+        ctx.fillText('Jan', 60, 120);
+        ctx.fillText('Feb', 160, 120);
+        ctx.fillText('Mar', 260, 120);
+
+        // Media upload functionality
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+        const postsSection = document.getElementById('postsSection');
+        let files = [];
+        let posts = []; // Array to store posted media
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        function handleFiles(fileList) {
+            Array.from(fileList).forEach(file => {
+                if (file.type.startsWith('image/') || file.type.startsWith('video/')) {
+                    files.push(file);
+                    displayPreview(file);
+                }
+            });
+        }
+
+        function displayPreview(file) {
+            const item = document.createElement('div');
+            item.className = 'preview-item';
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-btn';
+            removeBtn.textContent = '×';
+            removeBtn.onclick = () => {
+                files = files.filter(f => f !== file);
+                preview.removeChild(item);
+            };
+            item.appendChild(removeBtn);
+
+            if (file.type.startsWith('image/')) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                item.appendChild(img);
+            } else if (file.type.startsWith('video/')) {
+                const video = document.createElement('video');
+                video.src = URL.createObjectURL(file);
+                video.controls = true;
+                item.appendChild(video);
+            }
+            preview.appendChild(item);
+        }
+
+        function postMedia() {
+            if (files.length === 0) {
+                alert('No media selected!');
+                return;
+            }
+
+            const category = document.getElementById('mediaCategory').value;
+            let uploadedCount = 0;
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Create post object
+                    const postData = {
+                        id: Date.now() + Math.random(),
+                        type: file.type.startsWith('image/') ? 'image' : 'video',
+                        title: file.name.replace(/\.[^/.]+$/, ''),
+                        category: category,
+                        date: new Date().toISOString().split('T')[0],
+                        dateTime: new Date().toLocaleString(),
+                        fileData: e.target.result,
+                        fileName: file.name,
+                        fileType: file.type,
+                        views: 0,
+                        likes: Math.floor(Math.random() * 500),
+                        shares: Math.floor(Math.random() * 100),
+                        recorded: false
+                    };
+
+                    // Get existing posts from localStorage
+                    let allPosts = JSON.parse(localStorage.getItem('userPosts')) || [];
+                    allPosts.push(postData);
+                    localStorage.setItem('userPosts', JSON.stringify(allPosts));
+
+                    uploadedCount++;
+
+                    // Display in preview
+                    displayPost(file, new Date().toLocaleString(), category);
+
+                    if (uploadedCount === files.length) {
+                        alert(`✅ Posted ${files.length} media file(s) to ${category}!`);
+                        // Clear after posting
+                        files = [];
+                        preview.innerHTML = '';
+                        document.getElementById('mediaCategory').value = 'General';
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function displayPost(file, date, category) {
+            const postItem = document.createElement('div');
+            postItem.className = 'post-item';
+            const thumb = document.createElement('img');
+            thumb.className = 'post-thumb';
+            thumb.src = file.type.startsWith('image/') ? URL.createObjectURL(file) : 'https://via.placeholder.com/60';
+            const details = document.createElement('div');
+            details.className = 'post-details';
+            details.innerHTML = `<strong>${file.name}</strong><br><small>Category: ${category}</small><br><small>Posted on ${date}</small>`;
+            postItem.appendChild(thumb);
+            postItem.appendChild(details);
+            postsSection.appendChild(postItem);
+        }
+                
+                function applyForNGO() {
+                    const name = document.getElementById('ngoName').value;
+                    const email = document.getElementById('ngoEmail').value;
+                    if (!name || !email) {
+                        alert('Please fill in all fields!');
+                        return;
+                    }
+                    alert(`Application submitted for ${name} (${email}). (Add your submission logic here!)`);
+                    // Clear fields
+                    document.getElementById('ngoName').value = '';
+                    document.getElementById('ngoEmail').value = '';
+                    // Optionally: send the data to a server endpoint here using fetch()
+                }
+            </script>
+        </body>
+        </html>

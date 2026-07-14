@@ -1,0 +1,54 @@
+﻿/*========== ERROR page ==========*/
+.backgroundGrey {
+    background: #e5e5e5;
+}
+
+.margin50Auto {
+    margin: 50px auto;
+}
+    .margin50Auto .content
+    {
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%,-50%);
+        width:500px;
+    }
+    .margin50Auto .error-page h2 {
+        font-size: 100px;
+        text-align: center;
+        color: #6f0047
+    }
+    .margin50Auto .card
+    {
+        border:none!important;
+        background-color:transparent!important
+    }
+
+    .margin50Auto .error-page .error-content {
+        text-align: center;
+    }
+
+        .margin50Auto .error-page .error-content h3 {
+            color: #505050;
+            font-family: 'Roboto';
+            font-size: 30px;
+            padding: 0;
+        }
+
+    .margin50Auto .error-page .fa-warning {
+        font-size: 250px;
+    }
+
+    .margin50Auto .error-page .btn-primary:hover {
+        color: #fff;
+        background-color: #6f0047;
+        border-color: #ff0000;
+        border-width:2px;
+    }
+
+    .margin50Auto .error-page .btn-primary {
+        color: #fff;
+        background-color: #001c5a;
+        border-color: #001c5a;
+    }

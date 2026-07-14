@@ -1,0 +1,232 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from civic-trust-sable.vercel.app/CPGOFFICE/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Nov 2025 13:07:37 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <noscript>
+        <meta http-equiv="refresh" content="0;url=NoJScript.html" />
+    </noscript>
+    <title>LOGIN | OFFICE Portal</title>
+    <link href="Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="Content/css/all.min.css" rel="stylesheet" />
+
+    <link href="Content/css/style-login.css" rel="stylesheet" />
+    <link href="Content/iCheck/square/blue.css" rel="stylesheet" />
+    <link href="scripts/SweetAlert2/sweetalert2.css" rel="stylesheet" />
+    <script src="bundles/jquery1e69?v=7kvy9oZfyuNToGxLn5lm6WVyXToBbTKB-5_bcsHunEE1"></script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RGTF69CSVF"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-RGTF69CSVF');
+    </script>
+    <style>
+        .toggleEffects {
+            background-color: #8490a6 !important;
+        }
+
+        .hidden-eye
+        {
+            position:relative;
+        }
+        .dropdown {
+            position: absolute;
+            right: 30px;
+            top: 15px;
+            transform:translate(-50%,-50%)
+        }
+
+        .lang .dropdown-menu .dropdown-item:hover {
+            background-color: #0f2a77 !important;
+        }
+    </style>
+</head>
+<body class="bg-img">
+    <div class="container-fluid">
+        <header class="header">
+            <div class="container-fluid d-grid gap-3 align-items-center" style="grid-template-columns: 1fr 2fr;">
+                <div class="main-logo">
+                    <a href="#" class="col-lg-4 mb-2 mb-lg-0 ">
+                        <img src="Content/img/logo.png" class="logo">
+                    </a>
+                </div>
+                <div class="d-flex align-items-center justify-content-end right-logo">
+                    <a href="https://digitalindia.gov.in/" class="me-2" target="_blank">
+                        <img src="Content/img/digiindia.png" class="digilogo">
+                    </a>
+                </div>
+            </div>
+        </header>
+
+    </div>
+    <div class="split1 leftside">
+        <div class="left">
+<div style="position:absolute; top:15%;">
+<!--<marquee behavior="" class="" style="color:red; font-size: 19px; font-weight: 600;">CivicTrust Portal will not be available on Wednesday, October 08, 2025 from 8:00 PM to 11:59 PM due to maintenance activities. We sincerely regret any inconvenience this may cause.</marquee>-->
+</div>
+            <div class="left-heading">
+                <img src="Content/img/CivicTrust-logo.png">
+                <h2>
+                    Single Window interface for Grievance Redressal Officers and Appellate Authorities
+                </h2>
+            </div>
+            <div class="left-link">
+                <ul>
+                    <li><a href="https://CivicTrust Board.gov.in/" target="_blank">CivicTrust Board Website</a></li>
+                    <li><a href="https://www.india.gov.in/" target="_blank">National Portal of India</a></li>
+                    <li><a href="Home/Disclaimer.html" target="_blank">Disclaimer</a></li>
+                </ul>
+            </div>
+            <div class="left-footer">
+                <p>Copyright © 2025 | All rights reserved</p>
+                <p>Design, dEVELOPED, HOSTED & MAINTAINED BY <a href="https://www.nic.in/" target="_blank"><img src="Content/img/nic.png"></a></p>
+            </div>
+        </div>
+    </div>
+    <div class="split2 rightside">
+        <div class="right">
+            <div class="usrlogin">
+                <div class=" px-4 pt-4">
+                    <div class="login-header text-cente r">
+                        <h2>Office Login</h2>
+                    </div>
+<form action="https://civic-trust-sable.vercel.app/CPGOFFICE/" autocomplete="off" id="LoginForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="Yt9q_z6qR63qfpregx8RAdirwoqLTeRuihF3YSgq_GTnmtwFzwzP9eekqRhM-x6Snjrcy-jJQWfDrFVpBYrELg2UxR2OIYQ9AP6tYtQyfs4YQX8-ElVJ8i3QychPr8QyfFl4x0R8LeVW02Oig9m74TqOaqZECELUz2OH_I-RBAQcAw9QNqatTp1B4817Ex6F0" /><input id="PasswordOffice" name="PasswordOffice" type="hidden" value="" />                        <div class="form-group input-icons pb-2">
+                            <i class="fa fa-user"></i>
+                            <input class="form-control" data-val="true" data-val-maxlength="Please enter a valid username." data-val-maxlength-max="50" data-val-required="Please enter username." id="UsernameOffice" name="UsernameOffice" placeholder="Enter Username" type="text" value="" />
+                            <span class="field-validation-valid error_msg" data-valmsg-for="UsernameOffice" data-valmsg-replace="true"></span>
+                        </div>
+                        <div class="form-group input-icons pb-2 hidden-eye ">
+                            <i class="fa fa-lock"></i>
+                            <input class="form-control" data-val="true" data-val-maxlength="Something wrong with your password." data-val-maxlength-max="150" data-val-required="Please enter password." id="TempPasswordOffice" name="TempPasswordOffice" placeholder="********" type="password" />
+                            <span class="input-group-addon dropdown" id="password-toggle">
+                                <i id="showEye" class="fa fa-eye-slash" style=""></i>
+                            </span>
+                            <span class="field-validation-valid error_msg" data-valmsg-for="TempPasswordOffice" data-valmsg-replace="true"></span>
+                            <a class="forgot" href="ForgotPassword.html" style="">Forgot Password?</a>
+                        </div>
+                        <div class="mt-4">
+                            <div class="d-flex captcha1 mb-2">
+                                <img id="CaptchaImage" alt="Captcha" src="Captcha.jpg" width="150" height="30">
+                                <a id="RefreshCaptcha" class="pointer">
+                                    Not readable? click here <i class="fa-solid fa-arrows-rotate mx-1"></i>
+                                </a>
+                            </div>
+                            <div class="form-group input-icons">
+                                <i class="fa fa-shield"></i>
+                                <input class="form-control" data-val="true" data-val-maxlength="Please enter a valid security code." data-val-maxlength-max="8" data-val-minlength="Please enter a valid security code." data-val-minlength-min="5" data-val-required="Please enter security code as shown in image." id="SecurityCode" name="SecurityCode" placeholder="Enter Security Code" type="text" value="" />
+                                <span class="field-validation-valid error_msg" data-valmsg-for="SecurityCode" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-12 pt-3">
+                            <button id="btnLogin" type="submit" onclick="hashPassword('6119D426CDF589F071D8C3FEF3ADB6CF')" class="btn btn-primary btn-login">
+                                Login
+                            </button>
+                        </div>
+</form>
+                </div>
+                <div class="user_info">
+                    <p><i class="fa-solid fa-circle-info" style="font-size: 24px !important; color: #1d6eb3"></i> Please update your Email-ID and Mobile Number after LOGIN.</p>
+                </div>
+                <div class="parichay text-center ">
+                    <hr>
+                    <a id="btnLoginWithParichay" href="#">
+                        <img src="Content/img/parichay.png" title="Login with Parichay Credential ">
+                    </a>
+                </div>
+            </div>
+            <div class="rightlink">
+                <p>For any technical issue related to CivicTrust portal, please write to us at: CivicTrust-CivicTrust Board[at]nic[dot]in</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="bundles/jqueryval6f54?v=yvPyMJckcUeZ_IdaQfYKo1-AX9uIpXPZBNONhrcTMcA1"></script>
+
+    
+    <script src="scripts/bootstrap.bundle.min.js"></script>
+
+    <!-- iCheck -->
+    <script src="scripts/jquery.icheck.min.js"></script>
+    <script src="scripts/Hashing/md5.js"></script>
+    <script src="scripts/Hashing/sha512.min.js"></script>
+    <script src="scripts/custom/loginc619.js?v=1.0"></script>
+    <script src="scripts/custom/RefreshCaptcha.js"></script>
+    <script src="scripts/SweetAlert2/sweetalert2.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            // only run this handler on the first submit of the form
+            $("form").submit(function () {
+                if ($("#LoginForm").valid()) {
+                    if (document.getElementById("UsernameOffice").value !== "" && document.getElementById("TempPasswordOffice").value !== "" && document.getElementById("SecurityCode").value !== "") {
+                        //$(":submit").replaceWith('<button type="submit" class="btn bg-gradient-lightblue">Loading <i class="fa fa-spinner fa-pulse fa-fw"></i></button>');
+                        $(":submit").replaceWith('<button type="submit" id="btnLogin" onclick="hashPassword("6119D426CDF589F071D8C3FEF3ADB6CF")" class="btn btn-primary btn-login"><i class="fa fa-spinner fa-pulse fa-fw"></i>Please wait</button>');
+                        $(":submit").attr("disabled", "disabled");
+                    }
+                }
+            });
+            $("#btnLoginWithParichay").click(function () {
+                redirectToParichay();
+            });
+        });
+
+         function redirectToParichay() {
+            swal({
+                title: 'Please ensure that your NIC Email Id is updated in your profile',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#b5bbc8'
+            }).then((result) => {
+                if (result.value) {
+                    location.href = 'Error.html';
+                }
+                // result.dismiss can be 'overlay', 'cancel', 'close', 'esc', 'timer'
+                //else if (result.dismiss === 'cancel') { }
+            });
+        };
+
+    </script>
+    <script>
+        //const passwordField = document.getElementById("TempPassword");
+        //const togglePassword = document.querySelector(".password-toggle-icon i");
+
+        //togglePassword.addEventListener("click", function () {
+        //    if (passwordField.type === "password") {
+        //        passwordField.type = "text";
+        //        togglePassword.classList.remove("fa-eye");
+        //        togglePassword.classList.add("fa-eye-slash");
+        //    } else {
+        //        passwordField.type = "password";
+        //        togglePassword.classList.remove("fa-eye-slash");
+        //        togglePassword.classList.add("fa-eye");
+        //    }
+        //});
+
+        $(document).ready(function () {
+            $('#password-toggle')
+                .on('mousedown', function (e) {
+                    if (e.which === 1) { // Only left mouse button
+                        $('#TempPasswordOffice').attr('type', 'text');
+                        $('#password-toggle').addClass('toggleEffects');
+                        $("#showEye").removeClass("fa-eye-slash").addClass("fa-eye");
+
+
+                    }
+                })
+                .on('mouseup mouseleave', function () {
+                    $('#TempPasswordOffice').attr('type', 'password');
+                    $('#password-toggle').removeClass('toggleEffects');
+                    $("#showEye").removeClass("fa-eye").addClass("fa-eye-slash");
+                });
+        });
+    </script>
+</body>
+
+<!-- Mirrored from civic-trust-sable.vercel.app/CPGOFFICE/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Nov 2025 13:07:37 GMT -->
+</html>
